@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>일기 수정하기</title>
+  <style>
+    body { font-family: 'Malgun Gothic', sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; background: #f8f9fa; }
+    .box { background: #fff; padding: 24px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    label { display: block; font-weight: bold; margin: 14px 0 6px; }
+    input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+    textarea { height: 200px; resize: vertical; }
+    .actions { margin-top: 20px; display: flex; gap: 10px; justify-content: flex-end; }
+    .btn { padding: 10px 16px; border: none; border-radius: 6px; cursor: pointer; text-decoration: none; font-size: 14px; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-cancel { background: #e5e7eb; color: #111; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>일기 수정하기</h2>
+    <form action="/diaries/<%= diary._id %>?_method=PUT" method="POST">
+      <label for="title">제목</label>
+      <input type="text" id="title" name="title" value="<%= diary.title %>" required />
+
+      <label for="weather">날씨</label>
+      <select id="weather" name="weather">
+        <option value="맑음" <%= diary.weather === '맑음' ? 'selected' : '' %>>맑음</option>
+        <option value="흐림" <%= diary.weather === '흐림' ? 'selected' : '' %>>흐림</option>
+        <option value="비" <%= diary.weather === '비' ? 'selected' : '' %>>비</option>
+        <option value="눈" <%= diary.weather === '눈' ? 'selected' : '' %>>눈</option>
+      </select>
+
+      <label for="content">내용</label>
+      <textarea id="content" name="content" required><%= diary.content %></textarea>
+
+      <div class="actions">
+        <a href="/" class="btn btn-cancel">취소</a>
+        <button type="submit" class="btn btn-primary">수정 완료</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
